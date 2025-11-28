@@ -1274,4 +1274,33 @@ document.addEventListener('DOMContentLoaded', function() {
             addWelcomeMessage();
         }
     });
+
+    // Test Database Connection
+    const testDbBtn = document.getElementById('test-db-btn');
+    const dbStatus = document.getElementById('db-status');
+
+    if (testDbBtn) {
+        testDbBtn.addEventListener('click', async () => {
+            dbStatus.textContent = 'Testing connection...';
+            dbStatus.style.color = '#ddd';
+            
+            try {
+                // Use authService.request if available, or direct fetch
+                const response = await fetch('/api/db-test');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    dbStatus.textContent = `✅ ${data.message} (Users: ${data.userCount})`;
+                    dbStatus.style.color = '#4CAF50';
+                } else {
+                    dbStatus.textContent = `❌ Error: ${data.error || 'Unknown error'}`;
+                    dbStatus.style.color = '#ff5252';
+                }
+            } catch (error) {
+                console.error('DB Test Error:', error);
+                dbStatus.textContent = `❌ Connection Failed: ${error.message}`;
+                dbStatus.style.color = '#ff5252';
+            }
+        });
+    }
 });
